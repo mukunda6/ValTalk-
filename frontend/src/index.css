@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-950 text-slate-100 antialiased;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(251, 113, 133, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 74, 90, 0.5);
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-input {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  @apply focus:border-valkey-500 focus:ring-1 focus:ring-valkey-500 outline-none transition-all duration-300;
+}
+
+.glass-card-hover {
+  @apply transition-all duration-300 hover:border-valkey-500/30 hover:bg-slate-800/40;
+}
+
+/* Stories Ring Animation */
+@keyframes border-glow {
+  0%, 100% {
+    border-color: #ff4a5a;
+  }
+  50% {
+    border-color: #f43f5e;
+  }
+}
+
+.story-ring-active {
+  animation: border-glow 3s infinite;
+  border-width: 2.5px;
+}
+
+/* Micro-animations */
+.hover-scale {
+  @apply transition-transform duration-200 hover:scale-105 active:scale-95;
+}
+
+/* Radial Glow Backdrops */
+.radial-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 74, 90, 0.08) 0%, rgba(255, 74, 90, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
